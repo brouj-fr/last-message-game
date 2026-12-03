@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>الرسالة الأخيرة — ميناء الضباب</title>
+  <meta name="description" content="لعبة غموض هادية في مدينة ميناء الضباب. المرحلة الأولى: ظل الفنار.">
+  <meta name="theme-color" content="#1c1612">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/game.css">
+</head>
+<body>
+  <div class="world-bg" aria-hidden="true">
+    <div class="bg-sun"></div>
+    <div class="bg-skyline"></div>
+    <div class="bg-fog"></div>
+  </div>
+
+  <div class="device">
+    <div class="jewel" aria-hidden="true"></div>
+    <div class="bezel-name">همس</div>
+    <div class="screen">
+      <section id="view-title" class="view">
+        <div class="title-art" id="title-art"></div>
+        <div class="title-copy">
+          <p class="eyebrow">ميناء الضباب</p>
+          <h1>الرسالة الأخيرة</h1>
+          <p class="chapter">المرحلة ١ — ظل الفنار</p>
+          <p class="tag">رسالة توصل قبل الغروب، والسر لازم يبقى سر.</p>
+        </div>
+        <div class="title-ornament" id="title-key" aria-hidden="true"></div>
+        <div class="title-actions">
+          <button id="btn-start" class="btn primary">يالله نبدأ</button>
+          <button id="btn-new" class="btn ghost" hidden>ابدأ من جديد</button>
+          <p id="title-badge" class="badge" hidden>خلصت المرحلة الأولى · المرحلة ٢ قريباً</p>
+        </div>
+        <button id="btn-mute-title" class="icon-btn" type="button" aria-label="الصوت"></button>
+      </section>
+
+      <section id="view-tutorial" class="view" hidden>
+        <div class="tutor">
+          <article class="slide on">
+            <svg viewBox="0 0 220 140" aria-hidden="true">
+              <rect x="28" y="18" width="164" height="104" rx="12" fill="#efe4d0"/>
+              <rect x="40" y="30" width="140" height="70" rx="6" fill="#e7d3ba"/>
+              <rect x="58" y="48" width="22" height="14" rx="2" fill="#c46b4a"/>
+              <rect x="86" y="48" width="22" height="14" rx="2" fill="#d08468"/>
+              <rect x="114" y="48" width="22" height="14" rx="2" fill="#b85a42"/>
+              <circle cx="125" cy="55" r="16" fill="none" stroke="#d23b3b" stroke-width="3"/>
+              <rect x="48" y="78" width="16" height="22" rx="3" fill="#2c6b66"/>
+              <circle cx="160" cy="46" r="10" fill="none" stroke="#2c6b66" stroke-width="3"/>
+            </svg>
+            <h2>الرسالة</h2>
+            <p>بتوصلك رسالة فيها صورة وتعليمات. دور نفس المكان بمدينة ميناء الضباب.</p>
+          </article>
+          <article class="slide">
+            <svg viewBox="0 0 220 140" aria-hidden="true">
+              <rect width="220" height="140" rx="16" fill="#1d3344"/>
+              <circle cx="150" cy="36" r="16" fill="#f0a05a"/>
+              <path d="M40 110 L70 48 L150 92 L150 120 Z" fill="#0e1820" opacity="0.65"/>
+              <rect x="96" y="78" width="26" height="12" rx="2" fill="#e7c98a"/>
+              <circle cx="108" cy="70" r="5" fill="#fff3c4"/>
+            </svg>
+            <h2>الظل</h2>
+            <p>الساعة تمشي من آخر العصر لين الغروب. في علامة ما تبين إلا إذا طاح الظل بمكانها.</p>
+          </article>
+          <article class="slide">
+            <svg viewBox="0 0 220 140" aria-hidden="true">
+              <rect width="220" height="140" rx="16" fill="#24343c"/>
+              <rect x="78" y="48" width="64" height="58" rx="6" fill="#8a5536"/>
+              <rect x="86" y="56" width="22" height="18" rx="2" fill="#c99645"/>
+              <circle cx="58" cy="78" r="10" fill="#e2b48a"/>
+              <path d="M48 92 h20 v22 h-20z" fill="#243044"/>
+              <path d="M120 70 l34 8" stroke="#e7c98a" stroke-width="3" opacity="0.0"/>
+              <path d="M150 40 L188 70 L150 100 Z" fill="#e7c98a" opacity="0.18"/>
+            </svg>
+            <h2>السر</h2>
+            <p>إذا أحد شافك وأنت تسحب أو تحفر أو تشيل، الشك يزيد. اختبي ورا السيارة أو الصناديق أو الحيط.</p>
+          </article>
+        </div>
+        <div class="dots" id="tutor-dots"></div>
+        <button id="btn-tutor-next" class="btn primary" type="button">التالي</button>
+      </section>
+
+      <section id="view-message" class="view" hidden>
+        <header class="msg-head">
+          <div class="avatar" aria-hidden="true"></div>
+          <div>
+            <h2>مجهول</h2>
+            <p>آخر العصر · همس</p>
+          </div>
+        </header>
+        <div class="msg-body">
+          <figure class="photo-card">
+            <div id="photo"></div>
+            <figcaption>صورة الرسالة — ظل الفنار على الطابوقة</figcaption>
+          </figure>
+          <p class="bubble">يا هلا. ما راح أقول شنو اسمي، مو الحين.
+
+من الميناء لف يمين عند الفنار، ودور هالجدار قبل الغروب. إذا طاح الظل على الطابوقة الصح: اسحبها، احفر شوي، وشيل الصخرة الصغيرة.
+
+وأنت تشتغل لا تخلي أحد يشوفك. اختبي ورا السيارة أو الصناديق أو الحيط. السر أمانة.</p>
+          <ol class="steps">
+            <li>اسحب الطابوقة اللي الظل واقف عليها.</li>
+            <li>احفر شوي وراها.</li>
+            <li>شيل الصخرة الصغيرة وخذ اللي تحتها.</li>
+          </ol>
+        </div>
+        <footer class="msg-foot">
+          <p id="msg-note" class="note" hidden>الوقت واقف وأنت تقرأ الرسالة.</p>
+          <button id="btn-msg-go" class="btn primary" type="button">أطلع أدور</button>
+        </footer>
+      </section>
+
+      <section id="view-play" class="view" hidden>
+        <header class="hud">
+          <div class="time-wrap">
+            <svg id="sun-ico" viewBox="0 0 32 32" width="22" height="22" aria-hidden="true"></svg>
+            <span id="clock">٤:٤٠ م</span>
+          </div>
+          <div class="susp" id="susp" aria-label="مقياس الشك">
+            <span>الشك</span>
+            <i></i><i></i><i></i><i></i>
+          </div>
+          <div class="hud-gap"></div>
+          <button id="btn-msg" class="icon-btn" type="button" aria-label="الرسالة"></button>
+          <button id="btn-pause" class="icon-btn" type="button" aria-label="وقف"></button>
+          <button id="btn-mute" class="icon-btn" type="button" aria-label="الصوت"></button>
+        </header>
+        <div class="timebar" aria-hidden="true"><span id="timebar-fill"></span></div>
+        <div id="toast" hidden></div>
+        <div id="stage">
+          <div id="scenes"></div>
+          <div class="fog-overlay"></div>
+          <div id="vignette" class="vignette"></div>
+          <button id="exit-left" class="exit left" type="button">
+            <svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M8 2 L3 6 L8 10" fill="none" stroke="#e4c27a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span></span>
+          </button>
+          <button id="exit-right" class="exit right" type="button">
+            <svg viewBox="0 0 12 12" width="14" height="14" aria-hidden="true"><path d="M4 2 L9 6 L4 10" fill="none" stroke="#e4c27a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span></span>
+          </button>
+          <div id="seen-flash"></div>
+          <div id="wipe"></div>
+        </div>
+        <footer class="dock">
+          <p id="dock-place" class="place"></p>
+          <p id="dock-hint" class="hint"></p>
+          <button id="btn-act" class="btn primary" type="button" hidden><span id="act-label"></span><i class="meter"></i></button>
+          <div id="wrong-row" class="row" hidden>
+            <button id="btn-wrong-a" class="btn tiny" type="button"></button>
+            <button id="btn-wrong-b" class="btn tiny" type="button"></button>
+          </div>
+          <div class="row">
+            <button id="btn-hide" class="btn ghost" type="button">اختبي</button>
+            <button id="btn-wait" class="btn ghost" type="button">استنى شوي</button>
+            <button id="btn-look" class="btn ghost" type="button" hidden>أفحص</button>
+          </div>
+        </footer>
+      </section>
+
+      <section id="view-pause" class="view overlay" hidden>
+        <div class="panel-card">
+          <h2>واقفين</h2>
+          <p id="pause-time" class="sub"></p>
+          <button id="btn-resume" class="btn primary" type="button">كمّل</button>
+          <button id="btn-mute-pause" class="btn ghost" type="button">كتم الصوت</button>
+          <button id="btn-restart" class="btn ghost" type="button">من جديد</button>
+          <button id="btn-menu" class="btn ghost" type="button">القائمة</button>
+        </div>
+      </section>
+
+      <section id="view-end" class="view" hidden>
+        <div id="end-art"></div>
+        <h2 id="end-title"></h2>
+        <p id="end-text" class="paper"></p>
+        <p id="end-soon" class="soon" hidden>المرحلة ٢ قريباً</p>
+        <div class="end-actions">
+          <button id="btn-retry" class="btn primary" type="button">جرّب مرة ثانية</button>
+          <button id="btn-end-menu" class="btn ghost" type="button">القائمة</button>
+        </div>
+      </section>
+    </div>
+    <div class="keyhole" aria-hidden="true"></div>
+  </div>
+
+  <noscript><p style="color:#fff;padding:24px">اللعبة تحتاج تشغيل جافاسكربت بالمتصفح.</p></noscript>
+  <script src="js/sim.js"></script>
+  <script src="js/audio.js"></script>
+  <script src="js/game.js"></script>
+</body>
+</html>
