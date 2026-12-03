@@ -12,15 +12,15 @@
     shadowEnd: 18 * 60 + 8,
   };
 
-  const PUZZLE_X = 292;
-  const PUZZLE_RANGE = 78;
-  const CORRECT_BRICK = 2;
-  const BRICKS = [210, 252, 292, 334];
+  const PUZZLE_X = 338;
+  const PUZZLE_RANGE = 90;
+  const CORRECT_BRICK = 1;
+  const BRICKS = [306, 330, 350, 374];
   const COVER_RANGE = 74;
   const GRACE = 0.32;
   const MOVE_SPEED = 112;
-  const SHADOW_X0 = 168;
-  const SHADOW_X1 = 368;
+  const SHADOW_X0 = 237;
+  const SHADOW_X1 = 387;
 
   const STEPS = [
     { id: "brick", dur: 3.25 },
@@ -48,8 +48,8 @@
       exitNames: { left: "الميناء", right: "ساحة الضباب" },
       spawns: { harbor: 78, square: 328 },
       covers: [
-        { id: "wall", x: 128, label: "الحيط" },
-        { id: "crates", x: 248, label: "الصناديق" },
+        { id: "crates", x: 86, label: "الصناديق" },
+        { id: "car", x: 300, label: "السيارة" },
       ],
       herring: null,
     },
