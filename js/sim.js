@@ -35,7 +35,7 @@
       id: "harbor",
       name: "بين السيارات",
       exits: { left: "square", right: "alley" },
-      exitNames: { left: "الحديقة", right: "بين العمارات" },
+      exitNames: { left: "بين البيوت", right: "بين العمارات" },
       spawns: { square: 72, alley: 318 },
       covers: [{ id: "crates", x: 86, label: "الصناديق" }],
       herring: { x: 230, range: 52 },
@@ -45,7 +45,7 @@
       id: "alley",
       name: "بين العمارات",
       exits: { left: "harbor", right: "square" },
-      exitNames: { left: "بين السيارات", right: "الحديقة" },
+      exitNames: { left: "بين السيارات", right: "بين البيوت" },
       spawns: { harbor: 78, square: 328 },
       covers: [
         { id: "crates", x: 86, label: "الصناديق" },
@@ -55,7 +55,7 @@
     },
     square: {
       id: "square",
-      name: "الحديقة",
+      name: "بين البيوت",
       exits: { left: "alley", right: "harbor" },
       exitNames: { left: "بين العمارات", right: "بين السيارات" },
       spawns: { alley: 74, harbor: 322 },
