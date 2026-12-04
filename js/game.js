@@ -202,64 +202,22 @@
 
   function buildHarbor() {
     const svg = makeScene("harbor");
-    sceneImage(svg, "img/harbor.webp");
-    const layer = actorLayer(svg, "harbor");
-    npcs.worker = addSprite(layer, "worker", { scale: 0.96 });
-    players.harbor = addSprite(layer, "player", { player: true, scale: 1 });
+    sceneImage(svg, "img/cars.webp");
   }
 
   function buildAlley() {
     const svg = makeScene("alley");
-    sceneImage(svg, "img/alley.webp");
-    const defs = svgEl(svg, "defs");
-    const shade = svgEl(defs, "linearGradient", { id: "lshade", x1: "0", y1: "1", x2: "1", y2: "0" });
-    svgEl(shade, "stop", { offset: "0%", "stop-color": "#1a100c", "stop-opacity": "0.02" });
-    svgEl(shade, "stop", { offset: "55%", "stop-color": "#1a100c", "stop-opacity": "0.22" });
-    svgEl(shade, "stop", { offset: "100%", "stop-color": "#120c0a", "stop-opacity": "0.5" });
-    const shadow = svgEl(svg, "path", { fill: "url(#lshade)" });
-    const rim = svgEl(svg, "line", {
-      y1: "248", y2: "292", stroke: "rgba(255,236,190,0.0)", "stroke-width": "0",
-    });
-    const glint = svgEl(svg, "g", { class: "glint" });
-    svgEl(glint, "path", {
-      d: "M340,256 L344,270 L358,272 L344,276 L340,290 L336,276 L322,272 L336,270 Z",
-      fill: "#fff6d0",
-    });
-    glint.setAttribute("display", "none");
-    const hole = svgEl(svg, "image", {
-      x: "338", y: "252", width: "46", height: "40",
-      preserveAspectRatio: "xMidYMid meet",
-    });
-    hole.setAttribute("href", "img/hole.webp");
-    hole.setAttributeNS("http://www.w3.org/1999/xlink", "href", "img/hole.webp");
-    hole.setAttribute("display", "none");
-    const rock = svgEl(svg, "image", {
-      x: "346", y: "258", width: "30", height: "26",
-      preserveAspectRatio: "xMidYMid meet",
-    });
-    rock.setAttribute("href", "img/rock.webp");
-    rock.setAttributeNS("http://www.w3.org/1999/xlink", "href", "img/rock.webp");
-    rock.setAttribute("display", "none");
-    const layer = actorLayer(svg, "alley");
-    npcs.guard = addSprite(layer, "guard", { scale: 1.02, label: "حارس الميناء" });
-    players.alley = addSprite(layer, "player", { player: true, scale: 1 });
-    alleyBits = { shadow: shadow, rim: rim, glint: glint, hole: hole, rock: rock };
+    sceneImage(svg, "img/buildings.webp");
   }
 
   function buildSquare() {
     const svg = makeScene("square");
-    sceneImage(svg, "img/square.webp");
-    const layer = actorLayer(svg, "square");
-    npcs.passer = addSprite(layer, "passer", { scale: 0.94 });
-    players.square = addSprite(layer, "player", { player: true, scale: 1 });
+    sceneImage(svg, "img/park.webp");
   }
 
   function buildMarket() {
     const svg = makeScene("market");
-    sceneImage(svg, "img/market.webp");
-    const layer = actorLayer(svg, "market");
-    npcs.shopper = addSprite(layer, "shopper", { scale: 0.96 });
-    players.market = addSprite(layer, "player", { player: true, scale: 1 });
+    sceneImage(svg, "img/park.webp");
   }
 
   function icon(name) {
@@ -365,10 +323,24 @@
 
   function showMessage(fromPlay) {
     readingFromPlay = !!fromPlay;
+    const notes = document.getElementById("wa-notes");
+    const chat = document.getElementById("wa-chat");
+    if (notes && chat) {
+      notes.hidden = !!fromPlay;
+      chat.hidden = !fromPlay;
+    }
     ui.msgNote.hidden = !fromPlay;
-    ui.msgGo.textContent = fromPlay ? "رجوع للمدينة" : "أطلع أدور";
+    ui.msgGo.textContent = fromPlay ? "رجوع" : "أطلع أدور";
     show("message");
     if (!fromPlay) audio.play("message");
+  }
+
+  function openWa() {
+    const notes = document.getElementById("wa-notes");
+    const chat = document.getElementById("wa-chat");
+    if (notes) notes.hidden = true;
+    if (chat) chat.hidden = false;
+    audio.play("message");
   }
 
   function startNew() {
@@ -493,24 +465,11 @@
   function onEnterScene() {
     if (!hints.move) {
       hints.move = true;
-      toast("اضغط الأرض عشان تمشي، والأسهم على الجنب تغيّر المكان.");
-    } else if (run.scene === "alley" && !hints.alley) {
-      hints.alley = true;
-      toast(sim.shadowOnCorrect(run.minutes)
-        ? "هالجدران تشبه الصورة."
-        : "هالجدران تشبه الصورة. الظل للحين ما وصل.");
+      toast("لف يمين ويسار، وطابق الصورتين مع اللي قدامك.");
     }
   }
 
   function checkHints() {
-    if (run.scene === "alley" && sim.shadowOnCorrect(run.minutes) && !hints.shadowOn) {
-      hints.shadowOn = true;
-      toast("الظل طاح على الطابوقة. إذا أنت قريب، تقدر تسحبها.");
-    }
-    if (run.minutes > sim.CLOCK.shadowEnd && !hints.shadowOff && run.step === 0) {
-      hints.shadowOff = true;
-      toast("الظل تعدّى الطابوقة.");
-    }
     if (run.minutes >= 18 * 60 + 10 && !hints.late1) {
       hints.late1 = true;
       toast("الشمس قربت تغيب.");
@@ -550,16 +509,16 @@
 
   const ENDINGS = {
     win: {
-      title: "لقيت الرسالة",
+      title: "لقيت الخرمة",
       retry: "ألعبها مرة ثانية",
-      soon: true,
-      text: "المفتاح صغير، نحاسي، وبحجم عملة كبيرة. على راسه رقم ٧ محفور بهدوء.\n\nانفتحت معاه ورقة رطبة، والخط وايد قديم:\n«إذا شفت الرقم، يعني وصلت للباب الأول. أنا أرسل لأن اللي قبلي كان يترك رسالة آخر العصر، قبل لا ياكل الضباب الميناء. اسمي مو مهم الحين… الباب الأزرق يعرف الطريق.»",
+      soon: false,
+      text: "الصورتين كانوا جزئين من هالمكان، والخريطة كانت تدل عليه.",
     },
     sunset: {
       title: "غابت الشمس",
       retry: "جرّب مرة ثانية",
       soon: false,
-      text: "غابت الشمس على ميناء الضباب، والضباب بلع الشوارع.\n\nجاك سطر قصير من المجهول:\n«ما لحقنا اليوم. بكرة عصر… أو إذا تبي، الحين نعيد.»",
+      text: "ما لحقت المكان قبل ما يظلم الشارع.",
     },
     spotted: {
       title: "انفضح السر",
@@ -657,66 +616,26 @@
   const STEP_ID = ["brick", "dig", "rock"];
 
   function renderDock() {
-    const place = sim.SCENES[run.scene].name;
+    const place = sim.SCENES[run.scene] ? sim.SCENES[run.scene].name : "";
     if (place !== lastPlace) {
       lastPlace = place;
       ui.place.textContent = place;
     }
-    let hint;
-    const watch = sim.watchers(run);
-    if (run.hidden) hint = "أنت مختبي. اطلع لما يبعدون عنك.";
-    else if (watch.length && run.acting) hint = watch.some(function (w) { return w.role === "guard"; })
-      ? "حارس الميناء شافك! اختبي!"
-      : "أحد شافك! اختبي بسرعة!";
-    else if (watch.length) hint = watch.some(function (w) { return w.role === "guard"; })
-      ? "حارس الميناء يطالع هالجهة. لا تشتغل الحين."
-      : "في أحد يطالع هالجهة. إذا بتشتغل، اختبي أول.";
-    else if (run.scene === "alley" && (sim.atPuzzle(run) || run.step > 0)) {
-      if (run.step === 0 && run.minutes < sim.CLOCK.shadowStart) hint = "الجدار نفس الصورة، بس الظل للحين قصير.";
-      else if (run.step === 0 && !sim.shadowOnCorrect(run.minutes)) hint = "الظل تعدّى واللمعة ضاعت.";
-      else if (run.step === 0) hint = "الظل على الطابوقة الصح. اسحبها أول.";
-      else if (run.step === 1) hint = "الطابوقة انزاحت. الحين احفر شوي.";
-      else hint = "صخرة صغيرة باينة بالحفر. شيلها.";
-    } else if (run.scene === "alley") hint = "قرّب من جدار الطابوق عند الفنار.";
-    else if (run.scene === "harbor") hint = "الفنار يمين الطريق. الصورة مو على الرصيف.";
-    else if (run.scene === "market") hint = "السوق يهدى قبل الغروب. الجدار مو هنا.";
-    else hint = "تقدر تختبي ورا السيارة أو الحيط إذا احتجت.";
-    if (run.wait) hint = "القاعدة تمشي… استنى الظل أو الغروب.";
+    const hint = run.scene === "alley"
+      ? "طالع قدامك. إذا يطابق الصورتين، هذي الخرمة."
+      : "مو نفس الصورتين. لف للمكان الثاني.";
     if (hint !== lastHint) {
       lastHint = hint;
       ui.hint.textContent = hint;
     }
-
-    const at = run.scene === "alley" && !run.hidden && run.step < 3;
-    ui.act.hidden = !at;
-    if (at) {
-      const progressing = run.acting && run.acting.kind === "step";
-      const failing = run.acting && run.acting.kind === "fail";
-      ui.act.disabled = !!run.acting || !!run.wait;
-      if (progressing) ui.actLabel.textContent = STEP_LABEL[run.acting.step];
-      else if (failing) ui.actLabel.textContent = "لحظة…";
-      else ui.actLabel.textContent = STEP_LABEL[run.step];
-      const p = run.acting ? Math.min(1, run.acting.t / run.acting.dur) : 0;
-      ui.act.style.setProperty("--p", String(p));
-    }
-
-    const showWrong = at && sim.atPuzzle(run) && !run.acting && !run.wait;
-    ui.wrong.hidden = !showWrong;
-    if (showWrong) {
-      const others = STEP_ID.map(function (id, i) { return { id: id, label: STEP_LABEL[i] }; })
-        .filter(function (item) { return item.id !== STEP_ID[run.step]; });
-      ui.wrongA.textContent = others[0].label;
-      ui.wrongB.textContent = others[1].label;
-      ui.wrongA.dataset.act = others[0].id;
-      ui.wrongB.dataset.act = others[1].id;
-    }
-
-    ui.hide.textContent = run.hidden ? "اطلع" : "اختبي";
-    ui.wait.disabled = !!(run.acting || run.wait);
-    const herring = !run.hidden && !run.acting && sim.nearbyHerring(run);
-    ui.look.hidden = !herring;
-
-    if (run.scene !== shownScene) {
+    ui.act.hidden = false;
+    ui.act.disabled = false;
+    ui.actLabel.textContent = "هنا الخرمة";
+    ui.wrong.hidden = true;
+    ui.hide.hidden = true;
+    ui.wait.hidden = true;
+    ui.look.hidden = true;
+    if (run.scene !== shownScene && sim.SCENES[run.scene]) {
       shownScene = run.scene;
       ui.exitL.querySelector("span").textContent = sim.SCENES[run.scene].exitNames.left;
       ui.exitR.querySelector("span").textContent = sim.SCENES[run.scene].exitNames.right;
@@ -862,6 +781,11 @@
       writeSave();
       showMessage(false);
     });
+    const openBtn = document.getElementById("btn-open-wa");
+    if (openBtn) openBtn.addEventListener("click", function () { audio.play("tap"); openWa(); });
+    document.querySelectorAll(".wa-note").forEach(function (btn) {
+      btn.addEventListener("click", function () { audio.play("tap"); openWa(); });
+    });
     ui.msgGo.addEventListener("click", function () {
       audio.ensure();
       audio.play("tap");
@@ -918,8 +842,9 @@
     });
     ui.act.addEventListener("click", function () {
       audio.play("tap");
-      if (!run || run.step > 2) return;
-      beginAction(STEP_ID[run.step], run.step === 0 ? sim.CORRECT_BRICK : undefined);
+      if (!run) return;
+      if (run.scene === "alley") finishLevel("win");
+      else toast("مو هالمكان. الصورتين ما يطابقون اللي قدامك.");
     });
     function wrongClick(btn) {
       audio.play("tap");

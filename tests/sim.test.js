@@ -151,15 +151,15 @@ test("travel loop and save round-trip", () => {
   sim.goToScene(run, "right");
   assert.equal(run.scene, "square");
   sim.goToScene(run, "right");
-  assert.equal(run.scene, "market");
-  sim.goToScene(run, "right");
   assert.equal(run.scene, "harbor");
+  sim.goToScene(run, "left");
+  assert.equal(run.scene, "square");
 
   run.step = 1;
   run.suspicion = 12;
   run.minutes = 17 * 60 + 2;
   const back = sim.importRun(sim.exportRun(run));
-  assert.equal(back.scene, "harbor");
+  assert.equal(back.scene, "square");
   assert.equal(back.step, 1);
   assert.equal(back.suspicion, 12);
   assert.equal(back.minutes, 17 * 60 + 2);

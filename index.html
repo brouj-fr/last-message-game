@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-  <title>الرسالة الأخيرة — ميناء الضباب</title>
-  <meta name="description" content="لعبة غموض هادية في مدينة ميناء الضباب. المرحلة الأولى: ظل الفنار.">
+  <title>الخرمة</title>
+  <meta name="description" content="الخرمة — دور المكان من صورتين وخريطة، بالكويت.">
   <meta name="theme-color" content="#1c1612">
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="css/game.css">
@@ -18,15 +18,15 @@
 
   <div class="device">
     <div class="jewel" aria-hidden="true"></div>
-    <div class="bezel-name">همس</div>
+    <div class="bezel-name">الخرمة</div>
     <div class="screen">
       <section id="view-title" class="view">
         <div class="title-art" id="title-art"><img src="img/title.webp" alt=""></div>
         <div class="title-copy">
-          <p class="eyebrow">ميناء الضباب</p>
-          <h1>الرسالة الأخيرة</h1>
-          <p class="chapter">المرحلة ١ — ظل الفنار</p>
-          <p class="tag">رسالة توصل قبل الغروب، والسر لازم يبقى سر.</p>
+          <p class="eyebrow">الكويت</p>
+          <h1>الخرمة</h1>
+          <p class="chapter">من عينك، مو من برّا</p>
+          <p class="tag">٣ إشعارات واتساب: صورتين تكمل بعض، وخريطة.</p>
         </div>
         <div class="title-ornament" id="title-key" aria-hidden="true"><img src="img/key.webp" alt=""></div>
         <div class="title-actions">
@@ -50,8 +50,8 @@
               <rect x="48" y="78" width="16" height="22" rx="3" fill="#2c6b66"/>
               <circle cx="160" cy="46" r="10" fill="none" stroke="#2c6b66" stroke-width="3"/>
             </svg>
-            <h2>الرسالة</h2>
-            <p>بتوصلك رسالة فيها صورة وتعليمات. دور نفس المكان بمدينة ميناء الضباب.</p>
+            <h2>واتساب</h2>
+            <p>بتوصلك ٣ إشعارات. افتحهم: صورتين للمكان، وكل وحدة جزء من الثانية.</p>
           </article>
           <article class="slide">
             <svg viewBox="0 0 220 140" aria-hidden="true">
@@ -61,8 +61,8 @@
               <rect x="96" y="78" width="26" height="12" rx="2" fill="#e7c98a"/>
               <circle cx="108" cy="70" r="5" fill="#fff3c4"/>
             </svg>
-            <h2>الظل</h2>
-            <p>الساعة تمشي من آخر العصر لين الغروب. في علامة ما تبين إلا إذا طاح الظل بمكانها.</p>
+            <h2>الجزئين</h2>
+            <p>الصورة الأولى والثانية مع بعض هم نفس المنظر اللي لازم تدور عليه.</p>
           </article>
           <article class="slide">
             <svg viewBox="0 0 220 140" aria-hidden="true">
@@ -74,8 +74,8 @@
               <path d="M120 70 l34 8" stroke="#e7c98a" stroke-width="3" opacity="0.0"/>
               <path d="M150 40 L188 70 L150 100 Z" fill="#e7c98a" opacity="0.18"/>
             </svg>
-            <h2>السر</h2>
-            <p>إذا أحد شافك وأنت تسحب أو تحفر أو تشيل، الشك يزيد. اختبي ورا السيارة أو الصناديق أو الحيط.</p>
+            <h2>الخريطة</h2>
+            <p>الإشعار الثالث خريطة قوقل ماب، عليها لوكيشن المكان بالكويت.</p>
           </article>
         </div>
         <div class="dots" id="tutor-dots"></div>
@@ -83,33 +83,67 @@
       </section>
 
       <section id="view-message" class="view" hidden>
-        <header class="msg-head">
-          <div class="avatar" aria-hidden="true"></div>
-          <div>
-            <h2>مجهول</h2>
-            <p>آخر العصر · همس</p>
-          </div>
-        </header>
-        <div class="msg-body">
-          <figure class="photo-card">
-            <div id="photo"><img src="img/photo.webp" alt="صورة جدار الفنار وعليها دائرة حمرا على الطابوقة"></div>
-            <figcaption>صورة الرسالة — ظل الفنار على الطابوقة</figcaption>
-          </figure>
-          <p class="bubble">يا هلا. ما راح أقول شنو اسمي، مو الحين.
-
-من الميناء لف يمين عند الفنار، ودور هالجدار قبل الغروب. إذا طاح الظل على الطابوقة الصح: اسحبها، احفر شوي، وشيل الصخرة الصغيرة.
-
-وأنت تشتغل لا تخلي أحد يشوفك. اختبي ورا السيارة أو الصناديق أو الحيط. السر أمانة.</p>
-          <ol class="steps">
-            <li>اسحب الطابوقة اللي الظل واقف عليها.</li>
-            <li>احفر شوي وراها.</li>
-            <li>شيل الصخرة الصغيرة وخذ اللي تحتها.</li>
-          </ol>
+        <div id="wa-notes" class="wa-shade">
+          <p class="wa-clock">٥:١٢ م</p>
+          <p class="wa-sub">٣ إشعارات واتساب</p>
+          <button class="wa-note" type="button">
+            <span class="wa-ico" aria-hidden="true"></span>
+            <span><b>واتساب</b><small>صورة</small></span>
+          </button>
+          <button class="wa-note" type="button">
+            <span class="wa-ico" aria-hidden="true"></span>
+            <span><b>واتساب</b><small>صورة</small></span>
+          </button>
+          <button class="wa-note" type="button">
+            <span class="wa-ico" aria-hidden="true"></span>
+            <span><b>واتساب</b><small>موقع</small></span>
+          </button>
+          <button id="btn-open-wa" class="btn primary" type="button">افتح الإشعارات</button>
         </div>
-        <footer class="msg-foot">
-          <p id="msg-note" class="note" hidden>الوقت واقف وأنت تقرأ الرسالة.</p>
-          <button id="btn-msg-go" class="btn primary" type="button">أطلع أدور</button>
-        </footer>
+        <div id="wa-chat" class="wa-chat" hidden>
+          <header class="wa-head">
+            <span class="wa-ico" aria-hidden="true"></span>
+            <div>
+              <h2>رقم مجهول</h2>
+              <p>واتساب</p>
+            </div>
+          </header>
+          <div class="wa-thread">
+            <img class="wa-pic" src="img/photo-a.webp" alt="الجزء الأول من المكان">
+            <img class="wa-pic" src="img/photo-b.webp" alt="الجزء الثاني من المكان">
+            <div class="gmap" aria-label="خريطة قوقل ماب عليها لوكيشن">
+              <div class="gmap-top">
+                <span class="gword" aria-hidden="true"><i>G</i><i>o</i><i>o</i><i>g</i><i>l</i><i>e</i></span>
+                <span>خرائط</span>
+              </div>
+              <svg class="gmap-svg" viewBox="0 0 360 200" role="img">
+                <rect width="360" height="200" fill="#a7d4f2"/>
+                <path d="M18,16 L150,22 L188,58 L210,52 L236,90 L214,128 L248,186 L70,178 L24,96 Z" fill="#efeae2"/>
+                <path d="M150,40 L230,48 L214,110 L150,100 Z" fill="#d8e7c4"/>
+                <g stroke="#ffffff" stroke-width="4" fill="none">
+                  <path d="M40,70 H200"/>
+                  <path d="M70,40 V160"/>
+                  <path d="M120,30 V170"/>
+                  <path d="M30,120 H210"/>
+                  <path d="M160,20 V150"/>
+                </g>
+                <g stroke="#f6d36b" stroke-width="3" fill="none">
+                  <path d="M50,95 H190"/>
+                </g>
+                <path d="M168,62 c-12,0 -20,9 -20,20 0,16 20,36 20,36 s20-20 20-36 c0-11 -8-20 -20-20 z" fill="#ea4335"/>
+                <circle cx="168" cy="80" r="7" fill="#fff"/>
+              </svg>
+              <div class="gmap-card">
+                <strong>بين العمارات</strong>
+                <span>الكويت</span>
+              </div>
+            </div>
+          </div>
+          <footer class="msg-foot">
+            <p id="msg-note" class="note" hidden>الوقت واقف وأنت تطالع الواتساب.</p>
+            <button id="btn-msg-go" class="btn primary" type="button">أطلع أدور</button>
+          </footer>
+        </div>
       </section>
 
       <section id="view-play" class="view" hidden>

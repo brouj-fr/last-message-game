@@ -1,4 +1,4 @@
-/* Pure rules for «الرسالة الأخيرة» — no DOM. */
+/* Pure rules for «الخرمة» — no DOM. */
 (function (root, factory) {
   const api = factory();
   if (typeof module === "object" && module.exports) module.exports = api;
@@ -33,19 +33,19 @@
   const SCENES = {
     harbor: {
       id: "harbor",
-      name: "الميناء",
-      exits: { left: "market", right: "alley" },
-      exitNames: { left: "السوق القديم", right: "زقاق الفنار" },
-      spawns: { market: 72, alley: 318 },
+      name: "بين السيارات",
+      exits: { left: "square", right: "alley" },
+      exitNames: { left: "الحديقة", right: "بين العمارات" },
+      spawns: { square: 72, alley: 318 },
       covers: [{ id: "crates", x: 86, label: "الصناديق" }],
       herring: { x: 230, range: 52 },
       startX: 176,
     },
     alley: {
       id: "alley",
-      name: "زقاق الفنار",
+      name: "بين العمارات",
       exits: { left: "harbor", right: "square" },
-      exitNames: { left: "الميناء", right: "ساحة الضباب" },
+      exitNames: { left: "بين السيارات", right: "الحديقة" },
       spawns: { harbor: 78, square: 328 },
       covers: [
         { id: "crates", x: 86, label: "الصناديق" },
@@ -55,10 +55,10 @@
     },
     square: {
       id: "square",
-      name: "ساحة الضباب",
-      exits: { left: "alley", right: "market" },
-      exitNames: { left: "زقاق الفنار", right: "السوق القديم" },
-      spawns: { alley: 74, market: 322 },
+      name: "الحديقة",
+      exits: { left: "alley", right: "harbor" },
+      exitNames: { left: "بين العمارات", right: "بين السيارات" },
+      spawns: { alley: 74, harbor: 322 },
       covers: [
         { id: "car", x: 104, label: "السيارة" },
         { id: "wall", x: 304, label: "الحيط" },
