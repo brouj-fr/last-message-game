@@ -293,15 +293,6 @@
           penalty: PENALTY.order,
         });
       }
-      if (!shadowOnCorrect(run.minutes)) {
-        return startActing(run, {
-          kind: "fail",
-          reason: "shadow",
-          t: 0,
-          dur: 1.15,
-          penalty: PENALTY.shadow,
-        });
-      }
       return startActing(run, { kind: "step", step: 0, t: 0, dur: STEPS[0].dur });
     }
 

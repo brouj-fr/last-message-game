@@ -202,17 +202,17 @@
 
   function buildHarbor() {
     const svg = makeScene("harbor");
-    sceneImage(svg, "img/cars.webp");
+    sceneImage(svg, "img/square.webp");
   }
 
   function buildAlley() {
     const svg = makeScene("alley");
-    sceneImage(svg, "img/buildings.webp");
+    sceneImage(svg, "img/alley.webp");
   }
 
   function buildSquare() {
     const svg = makeScene("square");
-    sceneImage(svg, "img/park.webp");
+    sceneImage(svg, "img/market.webp");
   }
 
   function buildMarket() {
@@ -343,8 +343,17 @@
     audio.play("message");
   }
 
+  function quietNpcs(target) {
+    target.npcs.forEach(function (n) {
+      n.speed = 0;
+      n.vision = 0;
+      n.x = -800;
+    });
+  }
+
   function startNew() {
     run = sim.createRun();
+    quietNpcs(run);
     hints = {};
     save.run = null;
     save.hints = {};
@@ -357,6 +366,7 @@
 
   function continueRun() {
     run = sim.importRun(save.run);
+    quietNpcs(run);
     hints = save.hints || {};
     if (run.done) {
       startNew();
@@ -374,13 +384,11 @@
   }
 
   function failText(reason) {
-    if (reason === "order") return "الترتيب غير. الرسالة تقول: اسحب، بعدين احفر، بعدين شيل.";
-    if (reason === "wrong-brick") return "هالطابوقة ثابتة. دور على اللي ظل الفنار واقف عليها.";
-    if (reason === "shadow") return "الظل مو عليها الحين. استنى لين تلمّع العلامة.";
+    if (reason === "order") return "الترتيب غير. أول اسحب الصندوق، بعدين احفر، بعدين شيل الصخرة.";
+    if (reason === "wrong-brick") return "هذا مو اللي ينحرك. اتبع التعليمات بالترتيب.";
+    if (reason === "shadow") return "لحين. كمّل بالترتيب.";
     if (reason === "herring") {
-      if (run.scene === "harbor") return "صخرة الميناء ملساء. ظل الفنار ما يمر من هنا.";
-      if (run.scene === "market") return "البئر فيه صدى وماي، بس ما فيه رسالة.";
-      return "الشجرة ظلها كبير، بس الصورة لجدار طابوق.";
+      return "ماكو شي ينحرك هنا. دور المكان اللي بالصورتين.";
     }
     return "ما طلع شي.";
   }
@@ -398,9 +406,10 @@
       return;
     }
     if (run.scene !== "alley") {
-      toast("المكان مو هنا. من الميناء لف يمين عند الفنار.");
+      toast("مو هالمكان. طابق الصورتين أول، بعدين حرّك الأشياء.");
       return;
     }
+    run.x = sim.PUZZLE_X;
     const target = action === "brick" && brick != null ? sim.BRICKS[brick] : sim.PUZZLE_X;
     const reach = action === "brick" && brick != null && brick !== sim.CORRECT_BRICK ? 30 : sim.PUZZLE_RANGE;
     if (Math.abs(run.x - target) > reach) {
@@ -439,6 +448,7 @@
     ui.wipe.classList.add("on");
     setTimeout(function () {
       sim.goToScene(run, side);
+      if (run.scene === "alley") run.x = sim.PUZZLE_X;
       ui.wipe.classList.remove("on");
       travelLock = false;
       onEnterScene();
@@ -487,8 +497,8 @@
       if (ev.type === "win") ended = "win";
       else if (ev.type === "spotted") ended = "spotted";
       else if (ev.type === "sunset") ended = "sunset";
-      else if (ev.type === "step-done" && ev.step === 0) toast("زين. الطابوقة انسحبت، ووراها تراب ناعم.");
-      else if (ev.type === "step-done" && ev.step === 1) toast("تمام. حفرت شوي وطلعت صخرة صغيرة.");
+      else if (ev.type === "step-done" && ev.step === 0) toast("انزاح الصندوق. الحين احفر.");
+      else if (ev.type === "step-done" && ev.step === 1) toast("حفرت. شيل الصخرة.");
       else if (ev.type === "step-done" && ev.step === 2) audio.play("key");
       else if (ev.type === "act-fail") toast(failText(ev.reason));
       else if (ev.type === "arrived" && ev.intent && !travelLock) {
@@ -512,7 +522,7 @@
       title: "لقيت الخرمة",
       retry: "ألعبها مرة ثانية",
       soon: false,
-      text: "الصورتين كانوا جزئين من هالمكان، والخريطة كانت تدل عليه.",
+      text: "سويت التعليمات بالترتيب: سحبت الصندوق، حفرت، وشلت الصخرة. الصورتين والخريطة كانوا لهالمكان.",
     },
     sunset: {
       title: "غابت الشمس",
@@ -612,7 +622,7 @@
     sim.setWalk(run, p.x, null);
   }
 
-  const STEP_LABEL = ["اسحب الطابوقة", "احفر شوي", "شيل الصخرة"];
+  const STEP_LABEL = ["اسحب الصندوق", "احفر شوي", "شيل الصخرة"];
   const STEP_ID = ["brick", "dig", "rock"];
 
   function renderDock() {
@@ -621,20 +631,41 @@
       lastPlace = place;
       ui.place.textContent = place;
     }
-    const hint = run.scene === "alley"
-      ? "طالع قدامك. إذا يطابق الصورتين، هذي الخرمة."
-      : "مو نفس الصورتين. لف للمكان الثاني.";
+    const here = run.scene === "alley";
+    const hint = here
+      ? "التعليمات:\n١ اسحب الصندوق\n٢ احفر شوي\n٣ شيل الصخرة"
+      : "دور المكان اللي يطلع من الصورتين، بعدين حرّك الأشياء بالترتيب.";
     if (hint !== lastHint) {
       lastHint = hint;
       ui.hint.textContent = hint;
     }
     ui.act.hidden = false;
-    ui.act.disabled = false;
-    ui.actLabel.textContent = "هنا الخرمة";
-    ui.wrong.hidden = true;
+    ui.act.disabled = !!(run.acting || run.wait);
+    ui.wrong.hidden = !here || !!run.acting;
     ui.hide.hidden = true;
     ui.wait.hidden = true;
     ui.look.hidden = true;
+    if (here && run.step < 3) {
+      const progressing = run.acting && run.acting.kind === "step";
+      ui.actLabel.textContent = progressing ? STEP_LABEL[run.acting.step] : STEP_LABEL[run.step];
+      const p = run.acting ? Math.min(1, run.acting.t / run.acting.dur) : 0;
+      ui.act.style.setProperty("--p", String(p));
+      const others = STEP_ID.map(function (id, i) { return { id: id, label: STEP_LABEL[i] }; })
+        .filter(function (item) { return item.id !== STEP_ID[run.step]; });
+      ui.wrongA.textContent = others[0].label;
+      ui.wrongB.textContent = others[1].label;
+      ui.wrongA.dataset.act = others[0].id;
+      ui.wrongB.dataset.act = others[1].id;
+    } else if (!here) {
+      ui.actLabel.textContent = "أدور هنا";
+      ui.act.disabled = false;
+    }
+    const search = document.getElementById("search");
+    if (search) {
+      search.hidden = !here;
+      search.dataset.step = String(run.step);
+      search.classList.toggle("acting", !!(run.acting && run.acting.kind === "step"));
+    }
     if (run.scene !== shownScene && sim.SCENES[run.scene]) {
       shownScene = run.scene;
       ui.exitL.querySelector("span").textContent = sim.SCENES[run.scene].exitNames.left;
@@ -832,6 +863,17 @@
     });
     ui.exitL.addEventListener("click", function () { onExit("left"); });
     ui.exitR.addEventListener("click", function () { onExit("right"); });
+    document.querySelectorAll(".sob").forEach(function (el) {
+      el.addEventListener("pointerdown", function (ev) {
+        ev.stopPropagation();
+        ev.preventDefault();
+        if (!run || run.scene !== "alley" || run.acting) return;
+        audio.play("tap");
+        if (el.id === "obj-crate") beginAction("brick", sim.CORRECT_BRICK);
+        else if (el.id === "obj-rock") beginAction("rock");
+        else beginAction("dig");
+      });
+    });
     ui.stage.addEventListener("pointerdown", function (ev) {
       if (ev.target.closest && ev.target.closest(".exit")) return;
       const svg = svgs[run && run.scene];
@@ -842,9 +884,12 @@
     });
     ui.act.addEventListener("click", function () {
       audio.play("tap");
-      if (!run) return;
-      if (run.scene === "alley") finishLevel("win");
-      else toast("مو هالمكان. الصورتين ما يطابقون اللي قدامك.");
+      if (!run || run.step > 2) return;
+      if (run.scene !== "alley") {
+        toast("مو هالمكان. طابق الصورتين أول.");
+        return;
+      }
+      beginAction(STEP_ID[run.step], run.step === 0 ? sim.CORRECT_BRICK : undefined);
     });
     function wrongClick(btn) {
       audio.play("tap");

@@ -72,9 +72,8 @@ test("wrong brick and early shadow do not reveal the key", () => {
 
   run.minutes = 16 * 60 + 55;
   sim.tryAction(run, "brick", sim.CORRECT_BRICK);
-  const ev = finish(run, 1.4);
-  assert.equal(run.step, 0);
-  assert.ok(ev.some((e) => e.type === "act-fail" && e.reason === "shadow"));
+  finish(run, sim.STEPS[0].dur + 0.2);
+  assert.equal(run.step, 1);
 });
 
 test("guard sees an exposed worker and hiding breaks line of sight", () => {
